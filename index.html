@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omawatermark</title>
+  <meta name="description" content="Omawatermark — ajoute un texte sur une image, style Omarchy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"><img src="assets/bg.webp" alt="" class="wallpaper-img"><div class="wallpaper-overlay"></div></div>
+  <header class="topbar">
+    <div class="topbar-left"><img src="assets/omarchy.png" alt="Omarchy" class="logo-mark"><span class="site-name">omawatermark</span></div>
+    <nav class="page-manager" aria-label="Pages">
+      <button class="ws active" data-page="home" data-index="1">1</button>
+      <button class="ws" data-page="desktop" data-index="2">2</button>
+    </nav>
+    <div class="topbar-right"><div class="theme-picker"><label class="theme-picker-label" for="theme-select" data-i18n="theme.label">thème</label><select id="theme-select" class="theme-select"><option value="tokyo-night">tokyo night</option></select></div></div>
+  </header>
+  <main class="desktop">
+    <section class="window" id="window">
+      <div class="window-bar"><div class="window-bar-left"><span class="window-dot"></span><span class="window-title"><span id="window-title-text">watermark</span></span></div><div class="window-bar-right"><span class="window-meta" id="window-meta">1 / 2</span></div></div>
+      <div class="window-body"><article class="page active" id="page-home"><div class="link-page">
+        <p class="clock-label" data-i18n="hero.kicker">image + texte</p>
+        <h1 class="hero-title" data-i18n-html="hero.title">Oma<span class="accent">watermark</span>.</h1>
+        <p class="page-lead hero-lead" data-i18n="hero.lead">Ajoute ton texte sur une image (filigrane) pour dissuader la réutilisation. Tout se fait dans ton navigateur.</p>
+
+        <div class="field-row">
+          <div class="panel">
+            <div class="panel-title" data-i18n="p.image">Image</div>
+            <div class="field"><label for="imgfile" data-i18n="l.file">Importer une image</label><input class="input" id="imgfile" type="file" accept="image/*" style="padding:10px"></div>
+            <div class="field"><label for="wmtext" data-i18n="l.text">Texte du filigrane</label><input class="input" id="wmtext" type="text" value="@monnom • ne pas réutiliser"></div>
+            <div class="field-row">
+              <div class="field"><label for="size" data-i18n="l.size">Taille</label><input class="input" id="size" type="range" min="12" max="120" value="36"></div>
+              <div class="field"><label for="opacity" data-i18n="l.opacity">Opacité</label><input class="input" id="opacity" type="range" min="5" max="100" value="28"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="angle" data-i18n="l.angle">Angle</label><input class="input" id="angle" type="range" min="-90" max="90" value="-25"></div>
+              <div class="field"><label for="color" data-i18n="l.color">Couleur</label><input class="input" id="color" type="color" value="#ffffff" style="height:48px;padding:6px"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="mode" data-i18n="l.mode">Mode</label>
+                <select class="input" id="mode">
+                  <option value="tile" data-i18n="m.tile">Répété (recommandé)</option>
+                  <option value="center" data-i18n="m.center">Centre</option>
+                  <option value="corner" data-i18n="m.corner">Coin bas droite</option>
+                </select>
+              </div>
+              <div class="field"><label for="gap" data-i18n="l.gap">Espacement</label><input class="input" id="gap" type="range" min="40" max="400" value="140"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn-primary" id="download" data-i18n="btn.dl">Télécharger PNG</button>
+              <button class="btn-secondary" id="reset" data-i18n="btn.reset">Réinitialiser</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title" data-i18n="p.preview">Aperçu</div>
+            <div style="border:1px solid var(--border);background:rgba(19,20,28,0.6);padding:10px;display:flex;align-items:center;justify-content:center;min-height:320px;overflow:auto">
+              <canvas id="canvas" style="max-width:100%;height:auto;display:block"></canvas>
+            </div>
+            <p class="small muted" style="margin-top:10px" data-i18n="note">Le filigrane décourage la réutilisation, mais ne peut pas empêcher totalement quelqu’un de copier une image (recadrage, retouche, etc.).</p>
+          </div>
+        </div>
+
+        <p class="disclaimer" data-i18n="disclaimer">Omawatermark — traitement local, ton image ne quitte pas ton navigateur.</p>
+      </div></article></div>
+    </section>
+    <section class="overview" id="overview" hidden>
+      <button class="overview-card" data-goto="home"><div class="overview-window"><div class="overview-bar"><span class="overview-dot"></span><span class="overview-title">watermark</span></div><div class="overview-body"><p class="overview-heading">Oma<span class="accent">watermark</span>.</p><p class="overview-text">Ajoute un texte sur une image.</p></div></div></button>
+      <div class="sites-dock"><p class="sites-dock-label">sites</p><div class="sites-grid">
+        <a class="site-card" href="../omaqr/index.html"><div class="site-card-bar"><span class="overview-dot"></span><span class="overview-title">Omaqr</span></div><div class="site-card-body"><p class="site-card-name">Omaqr</p><p class="site-card-desc">QR code</p></div></a>
+        <a class="site-card current" href="../omawatermark/index.html"><div class="site-card-bar"><span class="overview-dot"></span><span class="overview-title">Omawatermark</span></div><div class="site-card-body"><p class="site-card-name">Omawatermark</p><p class="site-card-desc">Filigrane</p></div></a>
+      </div></div>
+    </section>
+  </main>
+  <script src="assets/themes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
